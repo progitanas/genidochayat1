@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Pédiatre | GeniDoc Hayat</title>
+    <meta
+      name="description"
+      content="Cockpit clinique premium GeniDoc Hayat pour le suivi patient, les cartes digitales et le rythme de la journée."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../assets/atelier-clinique.css" />
+  </head>
+  <body class="hayat-body">
+    <div class="hayat-shell">
+      <aside class="hayat-sidebar">
+        <div class="brand-lockup">
+          <img src="/frontend/src/public/static/Hayat.svg" alt="GeniDoc Hayat" />
+          <div>
+            <span class="brand-kicker">Atelier Clinique</span>
+            <span class="brand-title">Pédiatrie premium, accès instantané</span>
+          </div>
+        </div>
+
+        <section class="sidebar-user">
+          <span class="sidebar-user__eyebrow">Session active</span>
+          <div id="ped_nom_value" class="sidebar-user__name">Dr. —</div>
+          <div class="sidebar-user__meta">Pédiatre • Clinique Hayat</div>
+          <div style="margin-top: 14px">
+            <span class="status-chip status-chip--ok">Validation clinique</span>
+          </div>
+        </section>
+
+        <nav class="nav-section">
+          <a class="nav-link" href="./index.html" aria-current="page"><span>Dashboard</span><span>Vue jour</span></a>
+          <a class="nav-link" href="./patients.html"><span>Patients</span><span>Recherche + scan</span></a>
+          <a class="nav-link" href="./dossiers.html"><span>Dossiers</span><span>Historique</span></a>
+          <a class="nav-link" href="./rendezvous.html"><span>Rendez-vous</span><span>Agenda</span></a>
+          <a class="nav-link" href="./profil.html"><span>Profil</span><span>Compte</span></a>
+          <a class="nav-link" href="./settings.html"><span>Paramètres</span><span>Sécurité</span></a>
+          <a class="nav-link" href="../../auth/login.html"><span>Déconnexion</span><span>Fermer</span></a>
+        </nav>
+
+        <section class="sidebar-note">
+          <h2 class="sidebar-note__title">Carte digitale GeniDoc</h2>
+          <p class="sidebar-note__text">
+            Le parcours clinique intègre maintenant un accès QR/NFC signé,
+            journalisé et filtré selon le contexte clinique ou urgence.
+          </p>
+        </section>
+      </aside>
+
+      <main class="hayat-main">
+        <div class="topbar">
+          <div class="page-intro">
+            <span class="page-intro__eyebrow">Dashboard premium</span>
+            <h1 class="page-title">Piloter la journée, sans friction.</h1>
+            <p class="page-subtitle">
+              Vue d’ensemble clinique apaisée: patients suivis, derniers
+              dossiers actifs et accès direct au scan sécurisé des cartes.
+            </p>
+          </div>
+
+          <div class="header-actions">
+            <a class="btn btn--secondary" href="./patients.html">Ouvrir un dossier</a>
+            <a class="btn btn--primary" href="./patients.html">Scanner une carte</a>
+          </div>
+        </div>
+
+        <section class="hero-panel">
+          <div class="hero-grid">
+            <div>
+              <span class="page-intro__eyebrow">Rythme clinique</span>
+              <h2 class="panel-title">Un cockpit orienté décision.</h2>
+              <p class="panel-subtitle">
+                Les indicateurs de suivi et les accès rapides sont recentrés
+                autour du patient, de la carte digitale et des derniers
+                événements utiles pour la consultation.
+              </p>
+
+              <div class="quick-actions">
+                <a class="btn btn--primary" href="./patients.html">Lancer le scan QR</a>
+                <a class="btn btn--ghost" href="./patients.html">Créer une carte digitale</a>
+              </div>
+            </div>
+
+            <div class="mini-panel">
+              <h3 class="mini-panel__title">Signature produit Hayat</h3>
+              <p class="mini-panel__text">
+                Esthétique clinique chaude, accès sécurisé, couches d’urgence et
+                consultation intégrale selon rôle. Le design et l’architecture
+                suivent maintenant la même logique produit.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="stats-grid" style="margin-top: 20px">
+          <article class="metric-card">
+            <span class="metric-card__label">Patients suivis</span>
+            <span id="metric-patients" class="metric-card__value">—</span>
+            <span class="metric-card__hint">Patients rattachés à votre file active.</span>
+          </article>
+          <article class="metric-card">
+            <span class="metric-card__label">Visites récentes</span>
+            <span id="metric-recent" class="metric-card__value">—</span>
+            <span class="metric-card__hint">Patients vus dans les 30 derniers jours.</span>
+          </article>
+          <article class="metric-card">
+            <span class="metric-card__label">Cartes à préparer</span>
+            <span id="metric-cards" class="metric-card__value">—</span>
+            <span class="metric-card__hint">Patients sans passage carte aujourd’hui.</span>
+          </article>
+          <article class="metric-card">
+            <span class="metric-card__label">Priorité clinique</span>
+            <span id="metric-priority" class="metric-card__value">—</span>
+            <span class="metric-card__hint">Dernière activité nécessitant une revue.</span>
+          </article>
+        </section>
+
+        <section class="record-grid" style="margin-top: 20px">
+          <section class="panel">
+            <div class="toolbar">
+              <div>
+                <h2 class="panel-title">Patients récemment actifs</h2>
+                <p class="panel-subtitle">
+                  Sélection rapide vers le dossier, le scan et la génération de
+                  carte digitale.
+                </p>
+              </div>
+              <a class="btn btn--secondary" href="./patients.html">Voir toute la file</a>
+            </div>
+
+            <div id="patients-table-shell" class="empty-state" style="margin-top: 18px">
+              Chargement des patients...
+            </div>
+          </section>
+
+          <div class="section-stack">
+            <section class="panel">
+              <h2 class="panel-title">Prochain geste conseillé</h2>
+              <div id="next-step-note" class="note-list" style="margin-top: 18px">
+                <div class="note-row">
+                  <div class="note-row__bullet"></div>
+                  <div class="note-row__body">
+                    <strong>Initialisation</strong>
+                    <span>La suggestion clinique sera calculée à partir de vos patients.</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <h2 class="panel-title">Accès mobile</h2>
+              <p class="panel-subtitle">
+                Utilisez votre téléphone pour tester le parcours réel du scan et
+                de la carte digitale.
+              </p>
+              <div class="qr-panel" style="margin-top: 18px">
+                <canvas id="dashboard-qr" class="qr-canvas"></canvas>
+                <div class="muted">Point d’entrée clinique sécurisé</div>
+                <div class="token-box mono" id="dashboard-link-box"></div>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script src="../../js/api.js"></script>
+    <script src="../../js/shared.js"></script>
+    <script>
+      function renderPatientsTable(patients) {
+        if (!patients.length) {
+          return `
+            <div class="empty-state">
+              Aucun patient rattaché pour le moment. Ouvrez l’écran Patients pour
+              lancer la recherche, le scan ou l’accès OTP.
+            </div>
+          `;
+        }
+
+        return `
+          <table class="glass-table">
+            <thead>
+              <tr>
+                <th>Patient</th>
+                <th>Naissance</th>
+                <th>Dernière visite</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${patients
+                .slice(0, 5)
+                .map(
+                  (patient) => `
+                    <tr>
+                      <td>
+                        <span class="table-title">${window.escapeHtml(patient.nom)} ${window.escapeHtml(patient.prenom)}</span>
+                        <span class="table-subtitle">#P${patient.genidoc_enfant_id}</span>
+                      </td>
+                      <td>${window.formatDate(patient.date_naissance)}</td>
+                      <td>${window.formatDate(patient.last_visit)}</td>
+                      <td>
+                        <a class="btn btn--ghost" href="./patient_record.html?id=${patient.genidoc_enfant_id}">Dossier</a>
+                      </td>
+                    </tr>
+                  `,
+                )
+                .join("")}
+            </tbody>
+          </table>
+        `;
+      }
+
+      function renderNextStep(patients) {
+        if (!patients.length) {
+          return `
+            <div class="note-row">
+              <div class="note-row__bullet"></div>
+              <div class="note-row__body">
+                <strong>Base vide</strong>
+                <span>Commencez par rattacher un patient ou scanner une carte.</span>
+              </div>
+            </div>
+          `;
+        }
+
+        const patient = [...patients]
+          .sort((left, right) => {
+            const leftDate = left.last_visit ? new Date(left.last_visit).getTime() : 0;
+            const rightDate = right.last_visit ? new Date(right.last_visit).getTime() : 0;
+            return leftDate - rightDate;
+          })[0];
+
+        return `
+          <div class="note-row">
+            <div class="note-row__bullet"></div>
+            <div class="note-row__body">
+              <strong>Réviser ${window.escapeHtml(patient.prenom)} ${window.escapeHtml(patient.nom)}</strong>
+              <span>Dernière activité: ${window.formatDate(patient.last_visit)}. Une nouvelle carte digitale peut être régénérée depuis l’écran Patients.</span>
+            </div>
+          </div>
+          <div class="note-row">
+            <div class="note-row__bullet"></div>
+            <div class="note-row__body">
+              <strong>Parcours urgence prêt</strong>
+              <span>Le scan anonyme ou urgence restitue désormais uniquement le socle vital et les contacts tuteur.</span>
+            </div>
+          </div>
+        `;
+      }
+
+      async function initDashboard() {
+        const tableShell = document.getElementById("patients-table-shell");
+        const noteShell = document.getElementById("next-step-note");
+
+        try {
+          const data = await window.genidocApi.pediatre.getPatients();
+          const patients = data.patients || [];
+          const recentCount = patients.filter((patient) => {
+            if (!patient.last_visit) return false;
+            const diff = Date.now() - new Date(patient.last_visit).getTime();
+            return diff <= 30 * 24 * 60 * 60 * 1000;
+          }).length;
+
+          document.getElementById("metric-patients").textContent = patients.length;
+          document.getElementById("metric-recent").textContent = recentCount;
+          document.getElementById("metric-cards").textContent = patients.length;
+          document.getElementById("metric-priority").textContent = patients.length ? "1" : "0";
+
+          tableShell.className = "";
+          tableShell.innerHTML = renderPatientsTable(patients);
+          noteShell.innerHTML = renderNextStep(patients);
+        } catch (error) {
+          tableShell.className = "banner banner--alert";
+          tableShell.textContent = `Impossible de charger le cockpit clinique: ${error.message}`;
+        }
+      }
+
+      async function initDashboardQr() {
+        const entryUrl = `${window.location.origin}/frontend/src/public/scan.html`;
+        document.getElementById("dashboard-link-box").textContent = entryUrl;
+        try {
+          await QRCode.toCanvas(document.getElementById("dashboard-qr"), entryUrl, {
+            width: 220,
+            margin: 1,
+            color: {
+              dark: "#16324f",
+              light: "#ffffff",
+            },
+          });
+        } catch (error) {
+          document.getElementById("dashboard-link-box").textContent = `QR indisponible: ${error.message}`;
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        initDashboard();
+        initDashboardQr();
+      });
+    </script>
+  </body>
+</html>

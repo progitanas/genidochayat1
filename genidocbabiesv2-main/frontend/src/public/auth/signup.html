@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Inscription premium GeniDoc Hayat pour administrateurs, pédiatres et tuteurs."
+    />
+    <title>Inscription | GeniDoc Hayat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/atelier-clinique.css" />
+    <style>
+      .auth-shell {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: minmax(320px, 0.92fr) minmax(440px, 0.88fr);
+      }
+
+      .auth-story {
+        padding: 48px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .auth-panel {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 32px;
+      }
+
+      .auth-card {
+        width: min(620px, 100%);
+        padding: 34px;
+        border-radius: 32px;
+        border: 1px solid rgba(22, 50, 79, 0.1);
+        background: linear-gradient(180deg, rgba(255, 253, 249, 0.96), rgba(248, 243, 235, 0.94));
+        box-shadow: var(--hayat-shadow);
+      }
+
+      .auth-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 22px;
+      }
+
+      .auth-tab {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 16px;
+        border-radius: 999px;
+        text-decoration: none;
+        color: var(--hayat-ink);
+        background: rgba(22, 50, 79, 0.05);
+        font-weight: 800;
+      }
+
+      .auth-tab.active {
+        color: #fff;
+        background: linear-gradient(135deg, var(--hayat-accent), #1e9a8e);
+      }
+
+      .auth-form {
+        display: grid;
+        gap: 16px;
+      }
+
+      .input-wrap {
+        position: relative;
+      }
+
+      .input-wrap input {
+        padding-right: 52px;
+      }
+
+      .toggle-pw {
+        position: absolute;
+        top: 50%;
+        right: 10px;
+        transform: translateY(-50%);
+        width: 40px;
+        height: 40px;
+        border: 0;
+        border-radius: 999px;
+        background: rgba(22, 50, 79, 0.06);
+        cursor: pointer;
+        color: var(--hayat-ink);
+      }
+
+      .alert {
+        display: none;
+        margin-bottom: 16px;
+      }
+
+      .alert.is-visible {
+        display: flex;
+      }
+
+      .auth-footer {
+        margin-top: 20px;
+        color: var(--hayat-ink-soft);
+        text-align: center;
+      }
+
+      .auth-footer a {
+        color: var(--hayat-accent-strong);
+        font-weight: 800;
+      }
+
+      @media (max-width: 980px) {
+        .auth-shell {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body class="hayat-body">
+    <div class="auth-shell">
+      <section class="auth-story">
+        <div>
+          <div class="brand-lockup">
+            <img src="/frontend/src/public/static/Hayat.svg" alt="GeniDoc Hayat" />
+            <div>
+              <span class="brand-kicker">Accès initial</span>
+              <span class="brand-title">Créer un compte aligné sur votre rôle</span>
+            </div>
+          </div>
+
+          <div class="page-intro" style="margin-top: 40px">
+            <span class="page-intro__eyebrow">Onboarding</span>
+            <h1 class="page-title">Inscrire le bon acteur, au bon endroit.</h1>
+            <p class="page-subtitle">
+              Admin, pédiatre ou tuteur: chaque rôle déclenche un parcours
+              dédié, avec code organisation lorsque nécessaire.
+            </p>
+          </div>
+        </div>
+
+        <section class="panel">
+          <h2 class="panel-title">Structure attendue</h2>
+          <div class="note-list" style="margin-top: 14px">
+            <div class="note-row">
+              <div class="note-row__bullet"></div>
+              <div class="note-row__body">
+                <strong>Admin</strong>
+                <span>Peut initialiser l’organisme sans code préalable.</span>
+              </div>
+            </div>
+            <div class="note-row">
+              <div class="note-row__bullet"></div>
+              <div class="note-row__body">
+                <strong>Pédiatre / Tuteur</strong>
+                <span>Nécessitent le `org_code` de l’organisation cible.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="auth-panel">
+        <div class="auth-card">
+          <div class="auth-tabs">
+            <a href="login.html" class="auth-tab">Connexion</a>
+            <a href="signup.html" class="auth-tab active">Inscription</a>
+          </div>
+
+          <div id="signup-alert" class="banner banner--alert alert">
+            <span id="signup-alert-msg"></span>
+          </div>
+
+          <div class="page-intro" style="margin-bottom: 20px">
+            <span class="page-intro__eyebrow">Création de compte</span>
+            <h2 class="panel-title">Préparez votre accès GeniDoc Hayat</h2>
+            <p class="panel-subtitle">
+              Le formulaire applique maintenant le même niveau de finition que le
+              reste du produit.
+            </p>
+          </div>
+
+          <form id="signup-form" class="auth-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="signup-nom">Nom</label>
+                <input type="text" id="signup-nom" name="genidoc_nom" placeholder="Alaoui" required />
+              </div>
+              <div class="field">
+                <label for="signup-prenom">Prénom</label>
+                <input type="text" id="signup-prenom" name="genidoc_prenom" placeholder="Meryem" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="signup-email">Email</label>
+              <input
+                type="email"
+                id="signup-email"
+                name="genidoc_email"
+                placeholder="prenom.nom@clinique.ma"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="signup-password">Mot de passe</label>
+                <div class="input-wrap">
+                  <input
+                    type="password"
+                    id="signup-password"
+                    name="genidoc_password"
+                    placeholder="Mot de passe"
+                    autocomplete="new-password"
+                    required
+                  />
+                  <button
+                    type="button"
+                    class="toggle-pw"
+                    onclick="togglePw('signup-password', this)"
+                    aria-label="Afficher le mot de passe"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="signup-confirm">Confirmation</label>
+                <div class="input-wrap">
+                  <input
+                    type="password"
+                    id="signup-confirm"
+                    name="genidoc_confirm_password"
+                    placeholder="Confirmer"
+                    autocomplete="new-password"
+                    required
+                  />
+                  <button
+                    type="button"
+                    class="toggle-pw"
+                    onclick="togglePw('signup-confirm', this)"
+                    aria-label="Afficher le mot de passe"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="signup-role">Rôle</label>
+              <select name="genidoc_role" id="signup-role" required>
+                <option value="" selected disabled>Choisir un rôle</option>
+                <option value="PEDIATRE">Pédiatre</option>
+                <option value="TUTEUR">Tuteur</option>
+                <option value="ADMIN">Administrateur</option>
+              </select>
+            </div>
+
+            <div class="field" id="group-org-code" style="display: none">
+              <label for="signup-org-code">Code organisation</label>
+              <input
+                type="text"
+                id="signup-org-code"
+                name="org_code"
+                placeholder="Code clinique / hôpital"
+              />
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--block" id="signup-btn">
+              Créer le compte
+            </button>
+          </form>
+
+          <p class="auth-footer">
+            Déjà inscrit ? <a href="login.html">Se connecter</a>
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script>
+      function togglePw(id, btn) {
+        const input = document.getElementById(id);
+        input.type = input.type === "password" ? "text" : "password";
+        btn.style.opacity = input.type === "password" ? "1" : "0.7";
+      }
+
+      function showSignupError(message) {
+        const alertBox = document.getElementById("signup-alert");
+        document.getElementById("signup-alert-msg").textContent = message;
+        alertBox.classList.add("is-visible");
+      }
+
+      function toggleOrgCode() {
+        const role = document.getElementById("signup-role").value;
+        const group = document.getElementById("group-org-code");
+        const input = document.getElementById("signup-org-code");
+        const required = role === "PEDIATRE" || role === "TUTEUR";
+
+        group.style.display = required ? "grid" : "none";
+        input.required = required;
+        if (!required) input.value = "";
+      }
+
+      document.getElementById("signup-role").addEventListener("change", toggleOrgCode);
+
+      document.getElementById("signup-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const payload = {
+          genidoc_nom: document.getElementById("signup-nom").value.trim(),
+          genidoc_prenom: document.getElementById("signup-prenom").value.trim(),
+          genidoc_email: document.getElementById("signup-email").value.trim(),
+          genidoc_password: document.getElementById("signup-password").value,
+          genidoc_confirm_password: document.getElementById("signup-confirm").value,
+          genidoc_role: document.getElementById("signup-role").value,
+          org_code: document.getElementById("signup-org-code").value.trim(),
+        };
+
+        const button = document.getElementById("signup-btn");
+        const alertBox = document.getElementById("signup-alert");
+
+        if (!payload.genidoc_nom || !payload.genidoc_prenom || !payload.genidoc_email || !payload.genidoc_password || !payload.genidoc_confirm_password || !payload.genidoc_role) {
+          showSignupError("Tous les champs requis doivent être remplis.");
+          return;
+        }
+
+        if (payload.genidoc_password !== payload.genidoc_confirm_password) {
+          showSignupError("Les mots de passe ne correspondent pas.");
+          return;
+        }
+
+        if ((payload.genidoc_role === "PEDIATRE" || payload.genidoc_role === "TUTEUR") && !payload.org_code) {
+          showSignupError("Le code organisation est obligatoire pour ce rôle.");
+          return;
+        }
+
+        alertBox.classList.remove("is-visible");
+        button.textContent = "Création en cours...";
+        button.disabled = true;
+
+        try {
+          const data = await window.genidocApi.signup(payload);
+          localStorage.setItem("token", data.token);
+          if (data.user) localStorage.setItem("user", JSON.stringify(data.user));
+          window.location.href = data.next_route || "./login.html";
+        } catch (error) {
+          showSignupError(error.message || "Inscription impossible.");
+        } finally {
+          button.textContent = "Créer le compte";
+          button.disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>

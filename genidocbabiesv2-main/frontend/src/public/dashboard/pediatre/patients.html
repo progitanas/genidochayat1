@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Patients & Cartes | GeniDoc Hayat</title>
+    <meta
+      name="description"
+      content="Gestion premium des patients, scan QR/NFC et cartes digitales GeniDoc Hayat."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../assets/atelier-clinique.css" />
+  </head>
+  <body class="hayat-body">
+    <div class="hayat-shell">
+      <aside class="hayat-sidebar">
+        <div class="brand-lockup">
+          <img src="/frontend/src/public/static/Hayat.svg" alt="GeniDoc Hayat" />
+          <div>
+            <span class="brand-kicker">Patients & accès</span>
+            <span class="brand-title">Scan clinique et carte digitale</span>
+          </div>
+        </div>
+
+        <section class="sidebar-user">
+          <span class="sidebar-user__eyebrow">Pédiatre connecté</span>
+          <div id="ped_nom_value" class="sidebar-user__name">Dr. —</div>
+          <div class="sidebar-user__meta">QR/NFC • clinique • urgence</div>
+          <div style="margin-top: 14px">
+            <span class="status-chip status-chip--blue">Scan journalisé</span>
+          </div>
+        </section>
+
+        <nav class="nav-section">
+          <a class="nav-link" href="./index.html"><span>Dashboard</span><span>Retour</span></a>
+          <a class="nav-link" href="./patients.html" aria-current="page"><span>Patients</span><span>Actif</span></a>
+          <a class="nav-link" href="./dossiers.html"><span>Dossiers</span><span>Historique</span></a>
+          <a class="nav-link" href="./rendezvous.html"><span>Rendez-vous</span><span>Agenda</span></a>
+          <a class="nav-link" href="./profil.html"><span>Profil</span><span>Compte</span></a>
+          <a class="nav-link" href="./settings.html"><span>Paramètres</span><span>Sécurité</span></a>
+          <a class="nav-link" href="../../auth/login.html"><span>Déconnexion</span><span>Fermer</span></a>
+        </nav>
+
+        <section class="sidebar-note">
+          <h2 class="sidebar-note__title">Architecture cible</h2>
+          <p class="sidebar-note__text">
+            Les cartes sont désormais signées côté backend, révoquables, et le
+            scan retourne une vue clinique ou urgence selon le rôle.
+          </p>
+        </section>
+      </aside>
+
+      <main class="hayat-main">
+        <div class="topbar">
+          <div class="page-intro">
+            <span class="page-intro__eyebrow">Parcours patient</span>
+            <h1 class="page-title">Rechercher, scanner, ouvrir.</h1>
+            <p class="page-subtitle">
+              Une seule surface pour retrouver un patient, lire sa carte
+              digitale, et émettre un support QR premium prêt pour le cabinet ou
+              l’urgence.
+            </p>
+          </div>
+
+          <div class="header-actions">
+            <button id="refresh-btn" class="btn btn--secondary" type="button">Rafraîchir</button>
+            <button id="start-scan-btn" class="btn btn--primary" type="button">Démarrer le scan</button>
+          </div>
+        </div>
+
+        <section class="patient-grid">
+          <section class="panel">
+            <h2 class="panel-title">Recherche intelligente</h2>
+            <p class="panel-subtitle">
+              Filtre local rapide sur les patients suivis. Pour une entrée
+              immédiate, utilisez le scan QR ou la carte digitale.
+            </p>
+
+            <form id="search-form" class="form-grid" style="margin-top: 18px">
+              <div class="field">
+                <label for="search-nom">Nom</label>
+                <input id="search-nom" type="text" placeholder="Alaoui" />
+              </div>
+              <div class="field">
+                <label for="search-prenom">Prénom</label>
+                <input id="search-prenom" type="text" placeholder="Youssef" />
+              </div>
+            </form>
+
+            <div class="toolbar">
+              <div class="toolbar__group">
+                <span class="pill">OTP supporté</span>
+                <span class="pill">Carte digitale active</span>
+              </div>
+              <button id="search-reset-btn" class="btn btn--ghost" type="button">Réinitialiser</button>
+            </div>
+
+            <div id="patients-shell" style="margin-top: 18px" class="empty-state">
+              Chargement de la file patient...
+            </div>
+          </section>
+
+          <div class="section-stack">
+            <section class="panel scanner-box">
+              <h2 class="panel-title">Scan QR / NFC</h2>
+              <p class="panel-subtitle">
+                Le lecteur ouvre désormais le parcours `scan.html` sécurisé, avec
+                filtrage urgence ou clinique selon l’identité détectée.
+              </p>
+
+              <div class="scanner-frame" style="margin-top: 18px">
+                <div id="qr-reader" style="width: 100%; height: 100%"></div>
+                <div id="scanner-placeholder" class="scanner-frame__placeholder">
+                  <div>
+                    <strong>Prêt pour le scan</strong>
+                    Présentez une carte QR/NFC GeniDoc Hayat.
+                  </div>
+                </div>
+              </div>
+
+              <div id="scanner-status" class="scanner-status">
+                Caméra inactive. Lance le scan pour lire une carte signée.
+              </div>
+
+              <div class="quick-actions">
+                <button id="stop-scan-btn" class="btn btn--secondary" type="button">Arrêter le scan</button>
+              </div>
+            </section>
+
+            <section class="panel">
+              <h2 class="panel-title">Mode opératoire</h2>
+              <div class="note-list" style="margin-top: 16px">
+                <div class="note-row">
+                  <div class="note-row__bullet"></div>
+                  <div class="note-row__body">
+                    <strong>Attacher une carte</strong>
+                    <span>Une carte active par patient, signée côté backend et remplaçant l’ancienne.</span>
+                  </div>
+                </div>
+                <div class="note-row">
+                  <div class="note-row__bullet"></div>
+                  <div class="note-row__body">
+                    <strong>Scan clinique</strong>
+                    <span>Le pédiatre ouvre le dossier complet et la chronologie médicale.</span>
+                  </div>
+                </div>
+                <div class="note-row">
+                  <div class="note-row__bullet"></div>
+                  <div class="note-row__body">
+                    <strong>Scan urgence</strong>
+                    <span>Seules les données vitales, groupe sanguin et contacts tuteur sont exposés.</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="card-modal" class="modal" aria-hidden="true">
+      <div class="modal__dialog">
+        <div class="modal__header">
+          <div>
+            <span class="page-intro__eyebrow">Carte digitale</span>
+            <h2 class="panel-title" id="modal-title">Carte patient</h2>
+            <p class="panel-subtitle">Jeton signé, lien de scan et révocation rapide.</p>
+          </div>
+          <button class="modal__close" id="modal-close-btn" type="button" aria-label="Fermer">×</button>
+        </div>
+
+        <div class="split-card">
+          <div class="panel">
+            <div class="pill-group">
+              <span id="modal-status" class="status-chip status-chip--ok">ACTIVE</span>
+              <span id="modal-expiry" class="pill">—</span>
+            </div>
+
+            <div style="margin-top: 20px" class="token-box mono" id="modal-link-box"></div>
+            <div style="margin-top: 12px" class="token-box mono" id="modal-token-box"></div>
+
+            <div class="quick-actions">
+              <button id="copy-link-btn" class="btn btn--secondary" type="button">Copier le lien</button>
+              <button id="copy-token-btn" class="btn btn--ghost" type="button">Copier le token</button>
+              <button id="revoke-card-btn" class="btn btn--danger" type="button">Révoquer</button>
+            </div>
+          </div>
+
+          <div class="qr-panel">
+            <canvas id="modal-qr" class="qr-canvas"></canvas>
+            <div class="muted">Scanner pour ouvrir `scan.html`</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script src="../../js/api.js"></script>
+    <script src="../../js/shared.js"></script>
+    <script>
+      let allPatients = [];
+      let filteredPatients = [];
+      let html5QrCode = null;
+      let activeCardPayload = null;
+      let scannerRunning = false;
+
+      function renderPatients(patients) {
+        const shell = document.getElementById("patients-shell");
+
+        if (!patients.length) {
+          shell.className = "empty-state";
+          shell.innerHTML =
+            "Aucun patient trouvé pour ces critères. Essaie un scan, ou réinitialise les filtres.";
+          return;
+        }
+
+        shell.className = "";
+        shell.innerHTML = `
+          <table class="glass-table">
+            <thead>
+              <tr>
+                <th>Patient</th>
+                <th>Âge</th>
+                <th>Dernière visite</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${patients
+                .map(
+                  (patient) => `
+                    <tr>
+                      <td>
+                        <span class="table-title">${window.escapeHtml(patient.nom)} ${window.escapeHtml(patient.prenom)}</span>
+                        <span class="table-subtitle">#P${patient.genidoc_enfant_id} • ${window.formatDate(patient.date_naissance)}</span>
+                      </td>
+                      <td>${window.computeAgeLabel(patient.date_naissance)}</td>
+                      <td>${window.formatDate(patient.last_visit)}</td>
+                      <td>
+                        <div class="toolbar__group">
+                          <a class="btn btn--ghost" href="./patient_record.html?id=${patient.genidoc_enfant_id}">Dossier</a>
+                          <button class="btn btn--secondary js-open-card" type="button" data-id="${patient.genidoc_enfant_id}" data-name="${window.escapeHtml(patient.prenom)} ${window.escapeHtml(patient.nom)}">Carte</button>
+                        </div>
+                      </td>
+                    </tr>
+                  `,
+                )
+                .join("")}
+            </tbody>
+          </table>
+        `;
+
+        shell.querySelectorAll(".js-open-card").forEach((button) => {
+          button.addEventListener("click", () => {
+            openCardModal(Number(button.dataset.id), button.dataset.name);
+          });
+        });
+      }
+
+      function applySearchFilters() {
+        const nom = document.getElementById("search-nom").value.trim().toLowerCase();
+        const prenom = document.getElementById("search-prenom").value.trim().toLowerCase();
+
+        filteredPatients = allPatients.filter((patient) => {
+          const matchesNom = !nom || String(patient.nom || "").toLowerCase().includes(nom);
+          const matchesPrenom = !prenom || String(patient.prenom || "").toLowerCase().includes(prenom);
+          return matchesNom && matchesPrenom;
+        });
+
+        renderPatients(filteredPatients);
+      }
+
+      async function loadPatients() {
+        const data = await window.genidocApi.pediatre.getPatients();
+        allPatients = data.patients || [];
+        filteredPatients = [...allPatients];
+        renderPatients(filteredPatients);
+      }
+
+      async function openCardModal(patientId, patientName) {
+        const modal = document.getElementById("card-modal");
+        document.getElementById("modal-title").textContent = `Carte patient • ${patientName}`;
+
+        try {
+          let payload;
+          try {
+            payload = await window.genidocApi.cards.getActive(patientId);
+          } catch (error) {
+            if (!String(error.message || "").includes("Aucune carte active")) {
+              throw error;
+            }
+            payload = await window.genidocApi.cards.attach({
+              patient_id: patientId,
+              validity_days: 365,
+              card_label: `Carte digitale ${patientName}`,
+            });
+          }
+
+          activeCardPayload = payload;
+          const scanUrl = payload.card.scan_url;
+
+          document.getElementById("modal-status").textContent = payload.card.status || "ACTIVE";
+          document.getElementById("modal-expiry").textContent = `Expire le ${window.formatDate(payload.card.expires_at)}`;
+          document.getElementById("modal-link-box").textContent = scanUrl;
+          document.getElementById("modal-token-box").textContent = payload.token;
+
+          const canvas = document.getElementById("modal-qr");
+          canvas.width = 240;
+          canvas.height = 240;
+          await QRCode.toCanvas(canvas, scanUrl, {
+            width: 220,
+            margin: 1,
+            color: { dark: "#16324f", light: "#ffffff" },
+          });
+
+          modal.classList.add("is-open");
+          modal.setAttribute("aria-hidden", "false");
+        } catch (error) {
+          alert(`Impossible de préparer la carte: ${error.message}`);
+        }
+      }
+
+      function closeCardModal() {
+        document.getElementById("card-modal").classList.remove("is-open");
+        document.getElementById("card-modal").setAttribute("aria-hidden", "true");
+      }
+
+      async function revokeActiveCard() {
+        if (!activeCardPayload?.card?.card_uid) return;
+
+        try {
+          await window.genidocApi.cards.revoke(activeCardPayload.card.card_uid);
+          closeCardModal();
+        } catch (error) {
+          alert(`Révocation impossible: ${error.message}`);
+        }
+      }
+
+      function handleScanSuccess(decodedText) {
+        if (decodedText.includes("scan.html?token=") || decodedText.includes("scan.html?id=")) {
+          window.location.href = decodedText;
+          return;
+        }
+
+        if (decodedText.split(".").length === 3) {
+          window.location.href = `/frontend/src/public/scan.html?token=${encodeURIComponent(decodedText)}`;
+          return;
+        }
+
+        document.getElementById("scanner-status").textContent = "Code non reconnu. Attente d’une carte GeniDoc Hayat.";
+      }
+
+      async function startScan() {
+        if (scannerRunning) return;
+
+        document.getElementById("scanner-placeholder").style.display = "none";
+        document.getElementById("scanner-status").textContent = "Caméra active. Présentez la carte devant l’objectif.";
+
+        if (!html5QrCode) {
+          html5QrCode = new Html5Qrcode("qr-reader");
+        }
+
+        try {
+          await html5QrCode.start(
+            { facingMode: "environment" },
+            { fps: 10, qrbox: { width: 240, height: 240 } },
+            handleScanSuccess,
+          );
+          scannerRunning = true;
+        } catch (error) {
+          document.getElementById("scanner-status").textContent = `Caméra indisponible: ${error.message}`;
+        }
+      }
+
+      async function stopScan() {
+        if (!html5QrCode) return;
+
+        try {
+          await html5QrCode.stop();
+          await html5QrCode.clear();
+          scannerRunning = false;
+          document.getElementById("scanner-status").textContent = "Caméra arrêtée.";
+          document.getElementById("scanner-placeholder").style.display = "grid";
+        } catch (error) {
+          document.getElementById("scanner-status").textContent = `Arrêt du scan impossible: ${error.message}`;
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", async () => {
+        await loadPatients();
+
+        document.getElementById("search-form").addEventListener("input", applySearchFilters);
+        document.getElementById("search-reset-btn").addEventListener("click", () => {
+          document.getElementById("search-form").reset();
+          filteredPatients = [...allPatients];
+          renderPatients(filteredPatients);
+        });
+        document.getElementById("refresh-btn").addEventListener("click", loadPatients);
+        document.getElementById("start-scan-btn").addEventListener("click", startScan);
+        document.getElementById("stop-scan-btn").addEventListener("click", stopScan);
+        document.getElementById("modal-close-btn").addEventListener("click", closeCardModal);
+        document.getElementById("revoke-card-btn").addEventListener("click", revokeActiveCard);
+        document.getElementById("copy-link-btn").addEventListener("click", async () => {
+          if (activeCardPayload?.card?.scan_url) {
+            await navigator.clipboard.writeText(activeCardPayload.card.scan_url);
+          }
+        });
+        document.getElementById("copy-token-btn").addEventListener("click", async () => {
+          if (activeCardPayload?.token) {
+            await navigator.clipboard.writeText(activeCardPayload.token);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

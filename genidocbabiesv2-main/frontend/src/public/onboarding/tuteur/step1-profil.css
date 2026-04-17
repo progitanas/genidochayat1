@@ -1,0 +1,627 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap");
+@import url("../../assets/atelier-clinique.css");
+
+:root {
+  --legacy-ink: #18354b;
+  --legacy-ink-soft: #567086;
+  --legacy-line: rgba(24, 53, 75, 0.1);
+  --legacy-panel: rgba(255, 252, 247, 0.92);
+  --legacy-panel-strong: rgba(255, 255, 255, 0.82);
+  --legacy-accent: #138a7d;
+  --legacy-gold: #d6a25b;
+  --legacy-alert: #c2664d;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--legacy-ink);
+  font-family: "Manrope", sans-serif;
+  background: linear-gradient(180deg, #fbf8f3 0%, #f6f2ea 52%, #f8f5ef 100%);
+}
+
+body::before {
+  content: none;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(24, 53, 75, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(24, 53, 75, 0.025) 1px, transparent 1px);
+  background-size: 30px 30px;
+  mask-image: radial-gradient(circle at center, black 46%, transparent 88%);
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 80px;
+  padding: 16px 28px;
+  border-bottom: 1px solid var(--legacy-line);
+  background: rgba(255, 252, 247, 0.92);
+  box-shadow: 0 8px 24px rgba(24, 53, 75, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.page-header__logo {
+  width: 58px !important;
+  height: 58px !important;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 20px rgba(19, 138, 125, 0.18));
+}
+
+.page-header__divider {
+  width: 1px;
+  height: 28px;
+  background: rgba(24, 53, 75, 0.14);
+}
+
+.page-header__title {
+  margin: 0;
+  font-family: "Fraunces", serif;
+  font-size: 1.34rem;
+  font-weight: 700;
+  color: var(--legacy-ink);
+}
+
+.dashboard {
+  position: relative;
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 18px;
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.sidebar {
+  position: sticky;
+  top: 108px;
+  align-self: start;
+  padding: 24px;
+  border-radius: 24px;
+  border: 1px solid var(--legacy-line);
+  background: rgba(255, 253, 249, 0.94);
+  box-shadow: 0 16px 36px rgba(24, 53, 75, 0.08);
+}
+
+.content {
+  min-width: 0;
+}
+
+.info-section,
+.articles_genidoc_obligatoires,
+.langue,
+.hint-box,
+.mini-panel,
+.vaccination_genidoc,
+.suivi_staturo_psychomoteur_genidoc,
+.la_prevention_et_le_depistage_genidoc {
+  border-radius: 24px;
+}
+
+.info-section {
+  padding: 18px;
+  background: rgba(19, 138, 125, 0.08);
+  border: 1px solid rgba(19, 138, 125, 0.14);
+}
+
+.info-section h2 {
+  margin: 0 0 12px;
+  font-family: "Fraunces", serif;
+  font-size: 1.08rem;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+  padding: 10px 0;
+  color: var(--legacy-ink-soft);
+  font-size: 0.95rem;
+  border-bottom: 1px solid rgba(24, 53, 75, 0.08);
+}
+
+.info-row:last-child {
+  border-bottom: 0;
+}
+
+.info-row strong,
+.info-row span:last-child,
+#genidoc_id1,
+#admin_org_value,
+#admin_demandes_count,
+#ped_nom_value,
+#tuteur_nom_value {
+  color: var(--legacy-ink);
+  font-weight: 800;
+}
+
+.separateur,
+.sep2 {
+  border: 0;
+  border-top: 1px solid rgba(24, 53, 75, 0.08);
+  margin: 20px 0;
+}
+
+.menu {
+  display: grid;
+  gap: 8px;
+}
+
+.menu a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  text-decoration: none;
+  color: var(--legacy-ink);
+  font-weight: 700;
+  transition: transform 180ms ease, background 180ms ease, color 180ms ease;
+}
+
+.menu a::after {
+  content: "→";
+  color: var(--legacy-ink-soft);
+  opacity: 0.6;
+}
+
+.menu a:hover,
+.menu a[aria-current="page"] {
+  background: rgba(24, 53, 75, 0.06);
+  transform: translateX(4px);
+}
+
+.disabled-link,
+.menu a[aria-disabled="true"] {
+  opacity: 0.46;
+  pointer-events: none;
+}
+
+.langue {
+  margin-top: 22px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.64);
+  border: 1px solid var(--legacy-line);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.langue select,
+.langue input,
+.langue-label {
+  flex: 1;
+}
+
+.articles_genidoc_obligatoires {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.vaccination_genidoc,
+.suivi_staturo_psychomoteur_genidoc,
+.la_prevention_et_le_depistage_genidoc {
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid var(--legacy-line);
+  box-shadow: 0 16px 34px rgba(24, 53, 75, 0.06);
+}
+
+.vaccination_genidoc__title,
+.mini-card__title,
+.form-card__title,
+.section-title,
+.card__job-title,
+.card__job-title-small {
+  margin: 0;
+  font-family: "Fraunces", serif;
+  color: var(--legacy-ink);
+}
+
+.vaccination_genidoc__desc,
+.mini-card__desc,
+.form-card__subtitle,
+.card__desc,
+.hint-box,
+.muted {
+  color: var(--legacy-ink-soft);
+  line-height: 1.62;
+}
+
+.pro-link,
+.mini-card__btn,
+.card__btn,
+.btn-primary,
+.btn-social,
+button,
+input[type="submit"] {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.pro-link,
+.mini-card__btn,
+.card__btn,
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--legacy-accent), #179285);
+  font-weight: 800;
+  box-shadow: 0 10px 24px rgba(19, 138, 125, 0.16);
+  transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+}
+
+.pro-link:hover,
+.mini-card__btn:hover,
+.card__btn:hover,
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px rgba(19, 138, 125, 0.18);
+}
+
+.mini-card__btn--ghost,
+.card__btn--small {
+  color: var(--legacy-accent);
+  background: rgba(19, 138, 125, 0.1);
+  box-shadow: none;
+}
+
+.mini-card__actions,
+.quick-actions,
+.form-actions,
+.toolbar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.form-card {
+  padding: 28px;
+  border-radius: 24px;
+  border: 1px solid var(--legacy-line);
+  background: rgba(255, 253, 249, 0.96);
+  box-shadow: 0 18px 42px rgba(24, 53, 75, 0.08);
+}
+
+.form-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.form-card__kpi {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  min-height: 42px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(24, 53, 75, 0.08);
+  color: var(--legacy-ink);
+  font-weight: 900;
+}
+
+.emoji-icon,
+.genidoc_world,
+.icon,
+.langue-icon img {
+  width: 22px !important;
+  height: 22px !important;
+  object-fit: contain;
+  border-radius: 0 !important;
+}
+
+.genidoc-form,
+form {
+  display: grid;
+  gap: 18px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.form-field,
+.field,
+.form-group {
+  display: grid;
+  gap: 8px;
+}
+
+.form-field--full {
+  grid-column: 1 / -1;
+}
+
+label {
+  color: var(--legacy-ink);
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 50px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(24, 53, 75, 0.12);
+  background: rgba(255, 255, 255, 0.84);
+  color: var(--legacy-ink);
+  font: inherit;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+textarea {
+  min-height: 136px;
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: rgba(19, 138, 125, 0.5);
+  box-shadow: 0 0 0 4px rgba(19, 138, 125, 0.12);
+  background: #fff;
+}
+
+.checkbox-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  color: var(--legacy-ink-soft);
+  line-height: 1.55;
+}
+
+.checkbox-row input,
+input[type="checkbox"] {
+  width: 18px;
+  min-height: 18px;
+  margin-top: 2px;
+  accent-color: var(--legacy-accent);
+}
+
+.form-divider {
+  height: 1px;
+  background: rgba(24, 53, 75, 0.1);
+  margin: 4px 0;
+}
+
+.hint-box,
+.alert-error,
+.alert-success {
+  padding: 16px 18px;
+  border-radius: 20px;
+  border: 1px solid rgba(24, 53, 75, 0.08);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.alert-error {
+  color: #9e3f2b;
+  background: rgba(194, 102, 77, 0.1);
+  border-color: rgba(194, 102, 77, 0.16);
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.card {
+  display: block;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid var(--legacy-line);
+  background: rgba(255, 255, 255, 0.74);
+  box-shadow: 0 20px 42px rgba(24, 53, 75, 0.08);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 28px 56px rgba(24, 53, 75, 0.12);
+}
+
+.card__hero {
+  padding: 22px;
+  background:
+    radial-gradient(circle at top right, rgba(255, 255, 255, 0.14), transparent 36%),
+    linear-gradient(135deg, #1e7567, #143b4b);
+  color: #fff;
+}
+
+.card__hero--green {
+  background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.14), transparent 36%), linear-gradient(135deg, #138a7d, #18495f);
+}
+
+.card__hero--blue {
+  background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.14), transparent 36%), linear-gradient(135deg, #2f6fa1, #173a58);
+}
+
+.card__hero--red {
+  background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.14), transparent 36%), linear-gradient(135deg, #c46c52, #7c3641);
+}
+
+.card__hero--gray {
+  background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.14), transparent 36%), linear-gradient(135deg, #6b7788, #33404d);
+}
+
+.card__hero-header,
+.card__footer,
+.card__job-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.card__job-title,
+.card__kpi {
+  color: inherit;
+}
+
+.card__job-title {
+  margin-top: 18px;
+  font-size: 1.28rem;
+}
+
+.card__footer {
+  padding: 18px 22px 22px;
+}
+
+.card__btn {
+  min-width: 112px;
+}
+
+.card__btn[style] {
+  background: linear-gradient(135deg, var(--legacy-gold), #bf8541) !important;
+  color: #fff !important;
+}
+
+.data-table,
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 16px 14px;
+  border-bottom: 1px solid rgba(24, 53, 75, 0.08);
+  text-align: left;
+}
+
+th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--legacy-ink-soft);
+  font-weight: 900;
+}
+
+td {
+  background: rgba(255, 255, 255, 0.48);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(19, 138, 125, 0.12);
+  color: var(--legacy-accent);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.wrap {
+  padding: 28px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--legacy-line);
+}
+
+.wrap h2,
+.content h2 {
+  margin-top: 0;
+  font-family: "Fraunces", serif;
+  font-size: 1.5rem;
+}
+
+a {
+  color: inherit;
+}
+
+@media (max-width: 1180px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: relative;
+    top: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .page-header {
+    padding: 14px 18px;
+  }
+
+  .dashboard {
+    padding: 18px;
+  }
+
+  .form-card,
+  .sidebar {
+    padding: 20px;
+  }
+
+  .form-grid,
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-card__header {
+    flex-direction: column;
+  }
+
+  table,
+  thead,
+  tbody,
+  tr,
+  th,
+  td {
+    display: block;
+  }
+
+  thead {
+    display: none;
+  }
+
+  tr {
+    margin-bottom: 10px;
+  }
+}

@@ -1,8 +1,25 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/frontend/:path*",
+      "destination": "/frontend/dist/index.html"
+    },
+    {
       "source": "/",
-      "destination": "/frontend/src/pages/landingpage.html"
+      "destination": "/frontend/dist/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/frontend/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ]
 }

@@ -11,44 +11,7 @@ import {
   saveSession,
 } from "./api.js";
 import { buildCleanPath, resolveManifestRoute } from "./routeManifest.js";
-
-function navigate(path) {
-  const target = path.startsWith("/frontend") ? path : `/frontend${path}`;
-  if (`${window.location.pathname}${window.location.search}` === target) return;
-  window.history.pushState({}, "", target);
-  window.dispatchEvent(new Event("genidoc:navigate"));
-}
-
-function replacePath(path) {
-  const target = path.startsWith("/frontend") ? path : `/frontend${path}`;
-  if (`${window.location.pathname}${window.location.search}` === target) return;
-  window.history.replaceState({}, "", target);
-  window.dispatchEvent(new Event("genidoc:navigate"));
-}
-
-function usePathname() {
-  const [location, setLocation] = useState({
-    pathname: window.location.pathname,
-    search: window.location.search,
-  });
-
-  useEffect(() => {
-    const sync = () =>
-      setLocation({
-        pathname: window.location.pathname,
-        search: window.location.search,
-      });
-
-    window.addEventListener("popstate", sync);
-    window.addEventListener("genidoc:navigate", sync);
-    return () => {
-      window.removeEventListener("popstate", sync);
-      window.removeEventListener("genidoc:navigate", sync);
-    };
-  }, []);
-
-  return location;
-}
+import { navigate, replacePath, resolveView, usePathname } from "./router.js";
 
 function useRemote(loader, deps = []) {
   const [state, setState] = useState({ loading: true, data: null, error: "" });
@@ -114,97 +77,6 @@ function Logo() {
   );
 }
 
-function resolveView(pathname) {
-  const exactRoute = resolveManifestRoute(pathname);
-  if (exactRoute) return exactRoute;
-
-  const path = pathname.replace(/^\/frontend/, "") || "/";
-  const page = path.split("/").pop() || "";
-
-  if (path === "/" || path === "" || path === "/index.html") {
-    return { family: "landing" };
-  }
-  if (path === "/login") return { family: "auth", page: "login" };
-  if (path === "/signup") return { family: "auth", page: "signup" };
-  if (path === "/forgot-password") return { family: "auth", page: "forgot" };
-  if (path === "/reset-password") return { family: "auth", page: "reset" };
-  if (path === "/scan") return { family: "scan", page: "scan.html" };
-  if (path === "/admin") return { family: "admin", page: "index.html" };
-  if (path.startsWith("/admin/")) return { family: "admin", page: `${path.split("/").pop()}.html` };
-  if (path === "/pediatre") return { family: "pediatre", page: "index.html" };
-  if (path.startsWith("/pediatre/")) {
-    const slug = path.split("/").pop();
-    const pageMap = {
-      patients: "patients.html",
-      "patient-record": "patient_record.html",
-      dossiers: "dossiers.html",
-      profil: "profil.html",
-      rendezvous: "rendezvous.html",
-      settings: "settings.html",
-    };
-    return { family: "pediatre", page: pageMap[slug] || "index.html" };
-  }
-  if (path === "/tuteur") return { family: "tuteur", page: "index.html" };
-  if (path.startsWith("/tuteur/")) {
-    const slug = path.split("/").pop();
-    const pageMap = {
-      enfants: "enfants.html",
-      carnet: "carnet-upload.html",
-      profil: "profil.html",
-      rendezvous: "rendezvous.html",
-      settings: "settings.html",
-      "enfant-detail": "enfant-detail.html",
-    };
-    return { family: "tuteur", page: pageMap[slug] || "index.html" };
-  }
-  if (path.startsWith("/onboarding/admin")) {
-    const slug = path.split("/").pop();
-    const pageMap = {
-      admin: "index.html",
-      organisation: "step1-organisation.html",
-      documents: "step2-documents-regles.html",
-      "gestion-medecins": "step3-gestion-medecins.html",
-      medecins: "medecins.html",
-      validations: "pediatres-validation.html",
-      "pediatres-detail": "pediatres-detail.html",
-      rapports: "rapports.html",
-      settings: "settings.html",
-    };
-    return { family: "adminOnboarding", page: pageMap[slug] || "index.html" };
-  }
-  if (path.startsWith("/onboarding/pediatre")) {
-    const slug = path.split("/").pop();
-    const pageMap = {
-      profil: "step1-profil.html",
-      documents: "step2-documents.html",
-      status: "step3-status.html",
-    };
-    return { family: "pediatreOnboarding", page: pageMap[slug] || "step1-profil.html" };
-  }
-  if (path.startsWith("/onboarding/tuteur")) {
-    const slug = path.split("/").pop();
-    const pageMap = {
-      tuteur: "index.html",
-      profil: "step1-profile.html",
-      carnet: "step2-profil.html",
-      confirmation: "step3-profil.html",
-      enfants: "enfants.html",
-      "enfant-detail": "enfant-detail.html",
-      rendezvous: "rendezvous.html",
-      settings: "settings.html",
-    };
-    return { family: "tuteurOnboarding", page: pageMap[slug] || "step1-profile.html" };
-  }
-  if (path.includes("/dashboard/pediatre/")) return { family: "pediatre", page };
-  if (path.includes("/dashboard/admin/")) return { family: "admin", page };
-  if (path.includes("/dashboard/tuteur/")) return { family: "tuteur", page };
-  if (path.includes("/onboarding/admin/")) return { family: "adminOnboarding", page };
-  if (path.includes("/onboarding/pediatre/")) return { family: "pediatreOnboarding", page };
-  if (path.includes("/onboarding/tuteur/")) return { family: "tuteurOnboarding", page };
-  if (path.includes("/src/pages/")) return { family: "legacy", page };
-  return { family: "landing" };
-}
-
 function sessionName(user) {
   if (!user) return "Invité";
   const prefix = user.role === "PEDIATRE" ? "Dr. " : "";
@@ -216,25 +88,25 @@ function RoleShell({ user, active, title, subtitle, stats = [], children, action
     PEDIATRE: [
       { label: "Tableau de bord", path: PATHS.pediatreDashboard, icon: "dashboard", key: "index.html" },
       { label: "Patients", path: PATHS.pediatrePatients, icon: "patients", key: "patients.html" },
-      { label: "Consultations", path: "/frontend/src/public/dashboard/pediatre/rendezvous.html", icon: "consult", key: "rendezvous.html" },
-      { label: "Analytique", path: "/frontend/src/public/dashboard/pediatre/dossiers.html", icon: "analytics", key: "dossiers.html" },
-      { label: "Paramètres", path: "/frontend/src/public/dashboard/pediatre/settings.html", icon: "settings", key: "settings.html" },
+      { label: "Consultations", path: "/frontend/pediatre/rendezvous", icon: "consult", key: "rendezvous.html" },
+      { label: "Analytique", path: "/frontend/pediatre/dossiers", icon: "analytics", key: "dossiers.html" },
+      { label: "Paramètres", path: "/frontend/pediatre/settings", icon: "settings", key: "settings.html" },
     ],
     ADMIN: [
       { label: "Tableau de bord", path: PATHS.adminDashboard, icon: "dashboard", key: "index.html" },
-      { label: "Organisation", path: "/frontend/src/public/dashboard/admin/organisation.html", icon: "archive", key: "organisation.html" },
-      { label: "Médecins", path: "/frontend/src/public/dashboard/admin/medecins.html", icon: "patients", key: "medecins.html" },
-      { label: "Validation", path: "/frontend/src/public/dashboard/admin/pediatres-validation.html", icon: "shield", key: "pediatres-validation.html" },
-      { label: "Rapports", path: "/frontend/src/public/dashboard/admin/rapports.html", icon: "analytics", key: "rapports.html" },
-      { label: "Paramètres", path: "/frontend/src/public/dashboard/admin/settings.html", icon: "settings", key: "settings.html" },
+      { label: "Organisation", path: "/frontend/admin/organisation", icon: "archive", key: "organisation.html" },
+      { label: "Médecins", path: "/frontend/admin/medecins", icon: "patients", key: "medecins.html" },
+      { label: "Validation", path: "/frontend/admin/validations", icon: "shield", key: "pediatres-validation.html" },
+      { label: "Rapports", path: "/frontend/admin/rapports", icon: "analytics", key: "rapports.html" },
+      { label: "Paramètres", path: "/frontend/admin/settings", icon: "settings", key: "settings.html" },
     ],
     TUTEUR: [
       { label: "Tableau de bord", path: PATHS.tuteurDashboard, icon: "dashboard", key: "index.html" },
-      { label: "Enfants", path: "/frontend/src/public/dashboard/tuteur/enfants.html", icon: "patients", key: "enfants.html" },
-      { label: "Rendez-vous", path: "/frontend/src/public/dashboard/tuteur/rendezvous.html", icon: "calendar", key: "rendezvous.html" },
-      { label: "Carnet", path: "/frontend/src/public/dashboard/tuteur/carnet-upload.html", icon: "archive", key: "carnet-upload.html" },
-      { label: "Profil", path: "/frontend/src/public/dashboard/tuteur/profil.html", icon: "help", key: "profil.html" },
-      { label: "Paramètres", path: "/frontend/src/public/dashboard/tuteur/settings.html", icon: "settings", key: "settings.html" },
+      { label: "Enfants", path: "/frontend/tuteur/enfants", icon: "patients", key: "enfants.html" },
+      { label: "Rendez-vous", path: "/frontend/tuteur/rendezvous", icon: "calendar", key: "rendezvous.html" },
+      { label: "Carnet", path: "/frontend/tuteur/carnet", icon: "archive", key: "carnet-upload.html" },
+      { label: "Profil", path: "/frontend/tuteur/profil", icon: "help", key: "profil.html" },
+      { label: "Paramètres", path: "/frontend/tuteur/settings", icon: "settings", key: "settings.html" },
     ],
   };
 
@@ -267,7 +139,7 @@ function RoleShell({ user, active, title, subtitle, stats = [], children, action
           ))}
         </nav>
 
-        <button className="side-cta" onClick={() => navigate(user.role === "PEDIATRE" ? PATHS.pediatrePatients : user.role === "ADMIN" ? "/frontend/src/public/dashboard/admin/medecins.html" : "/frontend/src/public/dashboard/tuteur/enfants.html")} type="button">
+        <button className="side-cta" onClick={() => navigate(user.role === "PEDIATRE" ? PATHS.pediatrePatients : user.role === "ADMIN" ? "/frontend/admin/medecins" : "/frontend/tuteur/enfants")} type="button">
           <Icon name="plus" />
           <span>{user.role === "PEDIATRE" ? "Nouveau patient" : user.role === "ADMIN" ? "Inviter un médecin" : "Ajouter un enfant"}</span>
         </button>
@@ -516,7 +388,7 @@ function LandingPage({ session }) {
           <p>Le legacy HTML est remplacé par une SPA cohérente. Même visuel, même langage, mêmes parcours, avec compatibilité des anciennes URLs.</p>
           <div className="feature-list">
             <div className="feature-item"><strong>Dashboard calme</strong><span>Hiérarchie nette, cartes légères, planning central.</span></div>
-            <div className="feature-item"><strong>Routes conservées</strong><span>Les anciennes URLs `.html` restent valides via le shell React.</span></div>
+            <div className="feature-item"><strong>Routes propres</strong><span>La navigation officielle passe uniquement par des URLs claires sans suffixe legacy.</span></div>
             <div className="feature-item"><strong>Backend inchangé</strong><span>Le frontend consomme les APIs existantes sans casser le socle local.</span></div>
           </div>
         </div>
@@ -921,7 +793,7 @@ function DashboardAdmin({ session, page }) {
       { value: String(statsState.data?.stats?.totalPediatres || 0).padStart(2, "0"), label: "Actifs" },
       { value: String(statsState.data?.stats?.pendingPediatres || 0).padStart(2, "0"), label: "En attente" },
     ],
-    action: { label: "Inviter", onClick: () => navigate("/frontend/src/public/dashboard/admin/medecins.html") },
+    action: { label: "Inviter", onClick: () => navigate("/frontend/admin/medecins") },
     onLogout: () => {
       clearSession();
       navigate(PATHS.login);
@@ -1238,7 +1110,7 @@ function OnboardingAdmin({ page }) {
           const payload = Object.fromEntries(new FormData(form).entries());
           const data = await api.admin.step1(payload);
           if (data.organisation?.org_code) localStorage.setItem("org_code", data.organisation.org_code);
-          navigate("/frontend/src/public/onboarding/admin/step2-documents-regles.html");
+          navigate("/frontend/onboarding/admin/documents");
         }}
       />
     );
@@ -1261,7 +1133,7 @@ function OnboardingAdmin({ page }) {
           const files = form.querySelector('input[type="file"]').files;
           Array.from(files).forEach((file) => fd.append("documents", file));
           await api.admin.step2(fd);
-          navigate("/frontend/src/public/onboarding/admin/step3-gestion-medecins.html");
+          navigate("/frontend/onboarding/admin/gestion-medecins");
         }}
       />
     );
@@ -1301,7 +1173,7 @@ function OnboardingPediatre({ page }) {
         ]}
         onSubmit={async (form) => {
           await api.pediatre.step1(Object.fromEntries(new FormData(form).entries()));
-          navigate("/frontend/src/public/onboarding/pediatre/step2-documents.html");
+          navigate("/frontend/onboarding/pediatre/documents");
         }}
       />
     );
@@ -1318,7 +1190,7 @@ function OnboardingPediatre({ page }) {
           const fd = new FormData();
           Array.from(form.querySelector('input[type="file"]').files).forEach((file) => fd.append("documents", file));
           await api.pediatre.step2(fd);
-          navigate("/frontend/src/public/onboarding/pediatre/step3-status.html");
+          navigate("/frontend/onboarding/pediatre/status");
         }}
       />
     );
@@ -1361,7 +1233,7 @@ function OnboardingTuteur({ page }) {
         ]}
         onSubmit={async (form) => {
           await api.tuteur.step1(Object.fromEntries(new FormData(form).entries()));
-          navigate("/frontend/src/public/onboarding/tuteur/step2-profil.html");
+          navigate("/frontend/onboarding/tuteur/carnet");
         }}
       />
     );
@@ -1381,7 +1253,7 @@ function OnboardingTuteur({ page }) {
           const file = form.querySelector('input[type="file"]').files[0];
           if (file) fd.set("carnet", file);
           await api.tuteur.step2(fd);
-          navigate("/frontend/src/public/onboarding/tuteur/step3-profil.html");
+          navigate("/frontend/onboarding/tuteur/confirmation");
         }}
       />
     );

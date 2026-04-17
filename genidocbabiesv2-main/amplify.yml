@@ -1,13 +1,17 @@
 version: 1
 frontend:
   phases:
-    # No build steps needed for vanilla HTML/JS
+    preBuild:
+      commands:
+        - cd frontend
+        - npm ci
     build:
       commands:
-        - echo "Vanilla JS project - skipping build"
+        - npm run build
   artifacts:
-    baseDirectory: frontend/src/public
+    baseDirectory: frontend/dist
     files:
       - '**/*'
   cache:
-    paths: []
+    paths:
+      - frontend/node_modules/**/*

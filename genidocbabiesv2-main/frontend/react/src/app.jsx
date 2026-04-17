@@ -12,6 +12,9 @@ import {
 } from "./api.js";
 import { buildCleanPath, resolveManifestRoute } from "./routeManifest.js";
 import { navigate, replacePath, resolveView, usePathname } from "./router.js";
+import { AuthPage as AuthPageView } from "./pages/AuthPage.jsx";
+import { LandingPage as LandingPageView } from "./pages/LandingPage.jsx";
+import { ScanWorkspace as ScanWorkspaceView } from "./pages/ScanWorkspace.jsx";
 
 function useRemote(loader, deps = []) {
   const [state, setState] = useState({ loading: true, data: null, error: "" });
@@ -1401,19 +1404,19 @@ export default function App() {
   };
 
   if (view.family === "auth") {
-    return <AuthPage mode={view.page} onSuccess={authSuccess} />;
+    return <AuthPageView mode={view.page} onSuccess={authSuccess} />;
   }
 
   if (view.family === "landing") {
-    return <LandingPage session={session} />;
+    return <LandingPageView session={session} />;
   }
 
   if (view.family === "scan") {
-    return <ScanWorkspace session={session} search={location.search} />;
+    return <ScanWorkspaceView session={session} search={location.search} />;
   }
 
   if (!session.token || !session.user) {
-    return <AuthPage mode="login" onSuccess={authSuccess} />;
+    return <AuthPageView mode="login" onSuccess={authSuccess} />;
   }
 
   if (view.family === "pediatre") {
@@ -1444,5 +1447,5 @@ export default function App() {
     return <LegacyPage session={session} page={view.page} />;
   }
 
-  return <LandingPage session={session} />;
+  return <LandingPageView session={session} />;
 }

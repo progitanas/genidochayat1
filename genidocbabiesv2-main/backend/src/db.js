@@ -23,7 +23,7 @@ function normalizeNamedParams(params) {
 function getSqliteDb() {
   if (sqliteDb) return sqliteDb;
 
-  const { DatabaseSync } = require("node:sqlite");
+  const { DatabaseSync } = eval('require("node:sqlite")');
   const sqlitePath = resolveSqlitePath();
   const shouldBootstrap = !fs.existsSync(sqlitePath);
 

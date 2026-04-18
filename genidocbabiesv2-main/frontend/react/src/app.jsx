@@ -15,6 +15,10 @@ import { navigate, replacePath, resolveView, usePathname } from "./router.js";
 import { AuthPage as AuthPageView } from "./pages/AuthPage.jsx";
 import { LandingPage as LandingPageView } from "./pages/LandingPage.jsx";
 import { ScanWorkspace as ScanWorkspaceView } from "./pages/ScanWorkspace.jsx";
+import { DashboardPediatre as DashboardPediatreView } from "./pages/PediatrePages.jsx";
+import { DashboardAdmin as DashboardAdminView } from "./pages/AdminPages.jsx";
+import { DashboardTuteur as DashboardTuteurView } from "./pages/TuteurPages.jsx";
+import { OnboardingAdmin as OnboardingAdminView, OnboardingPediatre as OnboardingPediatreView, OnboardingTuteur as OnboardingTuteurView } from "./pages/OnboardingPages.jsx";
 
 function useRemote(loader, deps = []) {
   const [state, setState] = useState({ loading: true, data: null, error: "" });
@@ -1420,27 +1424,27 @@ export default function App() {
   }
 
   if (view.family === "pediatre") {
-    return <DashboardPediatre session={session} page={view.page} search={location.search} />;
+    return <DashboardPediatreView session={session} page={view.page} search={location.search} />;
   }
 
   if (view.family === "admin") {
-    return <DashboardAdmin session={session} page={view.page} />;
+    return <DashboardAdminView session={session} page={view.page} />;
   }
 
   if (view.family === "tuteur") {
-    return <DashboardTuteur session={session} page={view.page} />;
+    return <DashboardTuteurView session={session} page={view.page} />;
   }
 
   if (view.family === "adminOnboarding") {
-    return <OnboardingAdmin page={view.page} />;
+    return <OnboardingAdminView page={view.page} />;
   }
 
   if (view.family === "pediatreOnboarding") {
-    return <OnboardingPediatre page={view.page} />;
+    return <OnboardingPediatreView page={view.page} />;
   }
 
   if (view.family === "tuteurOnboarding") {
-    return <OnboardingTuteur page={view.page} />;
+    return <OnboardingTuteurView page={view.page} />;
   }
 
   if (view.family === "legacy") {
